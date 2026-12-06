@@ -1,0 +1,170 @@
+.gallery-view__top {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.gallery-view__hint {
+    margin: 4px 0 0;
+    font-size: 0.88rem;
+    font-weight: 300;
+    opacity: 0.9;
+}
+
+.gallery-view__stage {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+}
+
+.gallery-view__arrow {
+    width: 40px;
+    height: 40px;
+    border-radius: 14px;
+    border: 1px solid rgba(245, 208, 214, 0.45);
+    background: rgba(128, 86, 86, 0.6);
+    color: #fff9fa;
+    font-size: 1.4rem;
+    cursor: pointer;
+}
+
+.gallery-view__frame {
+    width: 210px;
+    aspect-ratio: 1 / 1;
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1px solid rgba(245, 208, 214, 0.48);
+    background: rgba(128, 86, 86, 0.45);
+    padding: 0;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.gallery-view__frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: none;
+}
+
+.gallery-view__frame img.is-loaded {
+    display: block;
+}
+
+.gallery-view__placeholder {
+    font-size: 0.92rem;
+    color: #fff9fa;
+}
+
+.gallery-view__dots {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+}
+
+.gallery-view__dot {
+    width: 9px;
+    height: 9px;
+    padding: 0;
+    border-radius: 50%;
+    border: 1px solid rgba(245, 208, 214, 0.7);
+    background: rgba(255, 249, 250, 0.25);
+    cursor: pointer;
+}
+
+.gallery-view__dot.is-active {
+    width: 20px;
+    border-radius: 999px;
+    background: #f6d59a;
+    border-color: #f6d59a;
+}
+
+/* Modal encima de toda la pantalla */
+.memory-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 999;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+}
+
+.memory-modal.is-open {
+    display: flex;
+}
+
+.memory-modal__backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(22, 7, 12, 0.72);
+    backdrop-filter: blur(5px);
+}
+
+.memory-modal__card {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 360px;
+    padding: 18px;
+    border-radius: 20px;
+    background: rgba(96, 51, 66, 0.92);
+    border: 1px solid var(--rose-border);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    text-align: center;
+}
+
+.memory-modal__close {
+    align-self: flex-end;
+    width: 32px;
+    height: 32px;
+    border-radius: 10px;
+    border: 1px solid rgba(245, 208, 214, 0.4);
+    background: rgba(52, 21, 31, 0.8);
+    color: #fff9fa;
+    font-size: 1.2rem;
+    cursor: pointer;
+}
+
+.memory-modal__title {
+    color: #f6d59a;
+    font-size: 0.85rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.memory-modal__text {
+    margin: 0;
+    font-size: 0.92rem;
+    line-height: 1.5;
+}
+
+.memory-modal__mini-photo {
+    width: 125px;
+    aspect-ratio: 1 / 1;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid rgba(245, 208, 214, 0.48);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.memory-modal__mini-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: none;
+}
+
+.memory-modal__mini-photo img.is-loaded {
+    display: block;
+}
