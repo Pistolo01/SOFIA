@@ -496,10 +496,10 @@
 /* Mini reproductor anclado arriba dentro de .main-card */
 .music-mini-player {
     position: absolute;
-    top: 40px;
+    top: 10px;
     left: 50%;
     transform: translate(-50%, -12px);
-    width: min(86%, 250px);
+    width: min(86%, 200px);
     min-height: 48px;
     padding: 5px 7px 8px;
     border-radius: 15px;
