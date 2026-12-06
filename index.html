@@ -14,7 +14,7 @@
     <link rel="stylesheet" href="css/view-letter.css" />
     <link rel="stylesheet" href="css/view-menu.css" />
     <link rel="stylesheet" href="css/view-gallery.css" />
-    <link rel="stylesheet" href="./css/view-music.css">
+    <link rel="stylesheet" href="css/view-music.css" />
 </head>
 
 <body>
@@ -180,6 +180,30 @@
 
                 <div id="music-dots" class="music-view__dots" aria-label="Seleccionar canción"></div>
             </div>
+
+            <!-- MINI REPRODUCTOR ANCLADO DENTRO DE LA TARJETA -->
+            <div id="music-mini-player" class="music-mini-player" aria-hidden="true" role="region"
+                aria-label="Mini reproductor de música">
+                <div id="mini-player-expand" class="music-mini-player__body" role="button" tabindex="0"
+                    aria-label="Abrir ventana completa de la canción">
+                    <img id="mini-player-cover" class="music-mini-player__cover" src="" alt="" />
+                    <div class="music-mini-player__info">
+                        <span id="mini-player-title" class="music-mini-player__title"></span>
+                        <span id="mini-player-artist" class="music-mini-player__artist"></span>
+                    </div>
+                </div>
+                <div class="music-mini-player__actions">
+                    <button type="button" id="mini-player-play"
+                        class="music-mini-player__btn music-mini-player__btn--play"
+                        aria-label="Reproducir o pausar canción">▶</button>
+                    <button type="button" id="mini-player-close"
+                        class="music-mini-player__btn music-mini-player__btn--close"
+                        aria-label="Cerrar reproductor">&times;</button>
+                </div>
+                <div class="music-mini-player__progress" aria-hidden="true">
+                    <div id="mini-player-progress-fill" class="music-mini-player__progress-fill"></div>
+                </div>
+            </div>
         </section>
     </main>
 
@@ -255,28 +279,6 @@
             <div class="comment-modal__body">
                 <p id="comment-modal-quote" class="comment-modal__quote"></p>
             </div>
-        </div>
-    </div>
-
-    <!-- MINI REPRODUCTOR FLOTANTE SUPERIOR -->
-    <div id="music-mini-player" class="music-mini-player" aria-hidden="true" role="region"
-        aria-label="Mini reproductor de música">
-        <div id="mini-player-expand" class="music-mini-player__body" role="button" tabindex="0"
-            aria-label="Abrir ventana completa de la canción">
-            <img id="mini-player-cover" class="music-mini-player__cover" src="" alt="" />
-            <div class="music-mini-player__info">
-                <span id="mini-player-title" class="music-mini-player__title"></span>
-                <span id="mini-player-artist" class="music-mini-player__artist"></span>
-            </div>
-        </div>
-        <div class="music-mini-player__actions">
-            <button type="button" id="mini-player-play" class="music-mini-player__btn music-mini-player__btn--play"
-                aria-label="Reproducir o pausar canción">▶</button>
-            <button type="button" id="mini-player-close" class="music-mini-player__btn music-mini-player__btn--close"
-                aria-label="Cerrar reproductor">&times;</button>
-        </div>
-        <div class="music-mini-player__progress" aria-hidden="true">
-            <div id="mini-player-progress-fill" class="music-mini-player__progress-fill"></div>
         </div>
     </div>
 
