@@ -1,3 +1,7 @@
+.main-card {
+    position: relative;
+}
+
 .music-view__top {
     width: 100%;
     display: flex;
@@ -276,18 +280,34 @@
 }
 
 .player-modal__icon-btn {
-    width: 34px;
-    height: 34px;
-    border-radius: 10px;
-    border: 1px solid rgba(245, 208, 214, 0.35);
-    background: rgba(52, 21, 31, 0.65);
-    color: #fff9fa;
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    border-radius: 12px;
+    border: 1px solid rgba(245, 208, 214, 0.42);
+    background: rgba(52, 21, 31, 0.72);
+    color: #f5d0d6;
     font-size: 1.15rem;
     line-height: 1;
     cursor: pointer;
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+}
+
+.player-modal__icon-btn:hover {
+    border-color: #f6d59a;
+    background: rgba(74, 29, 43, 0.88);
+}
+
+.player-modal__icon-btn:active {
+    transform: scale(0.95);
+}
+
+#player-minimize-btn {
+    padding-bottom: 10px;
 }
 
 .player-modal__cover-wrap {
@@ -394,38 +414,6 @@
     justify-content: center;
 }
 
-/* Iconos de minimizar y cerrar con la misma estética del botón de volver */
-.player-modal__icon-btn {
-    width: 38px;
-    height: 38px;
-    padding: 0;
-    border-radius: 12px;
-    border: 1px solid rgba(245, 208, 214, 0.42);
-    background: rgba(52, 21, 31, 0.72);
-    color: #f5d0d6; /* Mismo tono de la flecha de volver */
-    font-size: 1.15rem;
-    line-height: 1;
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
-    transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
-}
-
-#player-minimize-btn {
-    padding-bottom: 10px; /* Súbelo o bájalo en px según cómo lo veas centrado */
-}
-
-.player-modal__icon-btn:hover {
-    border-color: #f6d59a;
-    background: rgba(74, 29, 43, 0.88);
-}
-
-.player-modal__icon-btn:active {
-    transform: scale(0.95);
-}
-
 /* Ventana emergente independiente para el comentario */
 .music-comment-modal {
     z-index: 1100;
@@ -505,13 +493,13 @@
     white-space: pre-line;
 }
 
-/* Mini reproductor persistente superior — versión compacta y centrada */
+/* Mini reproductor anclado arriba dentro de .main-card */
 .music-mini-player {
-    position: fixed;
-    top: max(70px, env(safe-area-inset-top));
+    position: absolute;
+    top: 40px;
     left: 50%;
-    transform: translate(-50%, -16px);
-    width: min(60vw, 250px);
+    transform: translate(-50%, -12px);
+    width: min(86%, 250px);
     min-height: 48px;
     padding: 5px 7px 8px;
     border-radius: 15px;
