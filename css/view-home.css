@@ -44,6 +44,11 @@
     line-height: 1.45;
 }
 
+#view-home .btn-pill {
+    margin-bottom: 10px;
+    box-shadow: 0 4px 8px rgba(212, 132, 144, 0.35);
+}
+
 #view-home {
   position: relative;
   overflow: hidden;

@@ -5,11 +5,17 @@ export function initGallery() {
         { src: 'FOTOS/foto3.jpg', label: 'Foto 3', title: 'Recuerdo 3', message: 'Un instante favorito que guardo cerquita en el corazón.' },
         { src: 'FOTOS/foto4.jpg', label: 'Foto 4', title: 'Recuerdo 4', message: 'Contigo los días simples se vuelven inolvidables.' },
         { src: 'FOTOS/foto5.jpg', label: 'Foto 5', title: 'Recuerdo 5', message: 'Gracias por cada risa, cada abrazo y cada momento compartido.' },
-        { src: 'FOTOS/foto6.jpg', label: 'Foto 6', title: 'Recuerdo 6', message: 'Por todo lo que ya hemos vivido y lo mucho que nos falta por recorrer.' }
+        { src: 'FOTOS/foto6.jpg', label: 'Foto 6', title: 'Recuerdo 6', message: 'Por todo lo que ya hemos vivido y lo mucho que nos falta por recorrer.' },
+        { src: 'FOTOS/foto7.jpg', label: 'Foto 7', title: 'Recuerdo 7', message: 'Hay miradas que dicen más que mil palabras, y esta es una de ellas.' },
+        { src: 'FOTOS/foto8.jpg', label: 'Foto 8', title: 'Recuerdo 8', message: 'Mi lugar favorito siempre será el que compartimos tú y yo.' },
+        { src: 'FOTOS/foto9.jpg', label: 'Foto 9', title: 'Recuerdo 9', message: 'Amo la complicidad que tenemos y cómo me haces sonreír sin intentarlo.' },
+        { src: 'FOTOS/foto10.jpg', label: 'Foto 10', title: 'Recuerdo 10', message: 'Guardar este momento aquí es mi forma de revivir lo bonito que eres.' },
+        { src: 'FOTOS/foto11.jpg', label: 'Foto 11', title: 'Recuerdo 11', message: 'Hoy, mañana y siempre, elijo seguir escribiendo nuestra historia contigo.' }
     ];
 
     const photoImg = document.getElementById('galleryPhotoImg');
     const photoPlaceholder = document.getElementById('galleryPhotoPlaceholder');
+    const counterEl = document.getElementById('galleryCounter');
     const prevBtn = document.getElementById('galleryPrev');
     const nextBtn = document.getElementById('galleryNext');
     const dotsWrap = document.getElementById('galleryDots');
@@ -65,6 +71,10 @@ export function initGallery() {
     function render() {
         const item = photos[currentIndex];
         setImageSource(photoImg, photoPlaceholder, item.src, item.label, item.title);
+
+        if (counterEl) {
+            counterEl.textContent = `${currentIndex + 1} / ${photos.length}`;
+        }
 
         dotButtons.forEach((btn, idx) => {
             const active = idx === currentIndex;

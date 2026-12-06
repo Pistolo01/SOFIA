@@ -1,16 +1,32 @@
 export function initMusic() {
+    const defaultCover =
+        'data:image/svg+xml;utf8,' +
+        encodeURIComponent(
+            `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+                <defs>
+                    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#6b2d3e"/>
+                        <stop offset="100%" stop-color="#2b0f18"/>
+                    </linearGradient>
+                </defs>
+                <rect width="200" height="200" fill="url(#g)"/>
+                <circle cx="100" cy="100" r="52" fill="none" stroke="#f6d59a" stroke-opacity="0.45" stroke-width="2"/>
+                <text x="100" y="112" text-anchor="middle" fill="#f6d59a" font-size="42">♪</text>
+            </svg>`
+        );
+
     const tracks = [
-        { title: 'Canción 1', artist: 'Artista 1', src: './CANCIONES/BELLOLOVE.mp3', quote: 'Frase especial dedicada para la canción 01.' },
-        { title: 'Canción 2', artist: 'Artista 2', src: '', quote: 'Frase especial dedicada para la canción 02.' },
-        { title: 'Canción 3', artist: 'Artista 3', src: '', quote: 'Frase especial dedicada para la canción 03.' },
-        { title: 'Canción 4', artist: 'Artista 4', src: '', quote: 'Frase especial dedicada para la canción 04.' },
-        { title: 'Canción 5', artist: 'Artista 5', src: '', quote: 'Frase especial dedicada para la canción 05.' },
-        { title: 'Canción 6', artist: 'Artista 6', src: '', quote: 'Frase especial dedicada para la canción 06.' },
-        { title: 'Canción 7', artist: 'Artista 7', src: '', quote: 'Frase especial dedicada para la canción 07.' },
-        { title: 'Canción 8', artist: 'Artista 8', src: '', quote: 'Frase especial dedicada para la canción 08.' },
-        { title: 'Canción 9', artist: 'Artista 9', src: '', quote: 'Frase especial dedicada para la canción 09.' },
-        { title: 'Canción 10', artist: 'Artista 10', src: '', quote: 'Frase especial dedicada para la canción 10.' },
-        { title: 'Canción 11', artist: 'Artista 11', src: '', quote: 'Frase especial dedicada para la canción 11.' }
+        { title: 'Canción 1', artist: 'Artista 1', cover: '', src: './CANCIONES/BELLOLOVE.mp3', quote: 'Frase especial dedicada para la canción 01.' },
+        { title: 'Canción 2', artist: 'Artista 2', cover: '', src: '', quote: 'Frase especial dedicada para la canción 02.' },
+        { title: 'Canción 3', artist: 'Artista 3', cover: '', src: '', quote: 'Frase especial dedicada para la canción 03.' },
+        { title: 'Canción 4', artist: 'Artista 4', cover: '', src: '', quote: 'Frase especial dedicada para la canción 04.' },
+        { title: 'Canción 5', artist: 'Artista 5', cover: '', src: '', quote: 'Frase especial dedicada para la canción 05.' },
+        { title: 'Canción 6', artist: 'Artista 6', cover: '', src: '', quote: 'Frase especial dedicada para la canción 06.' },
+        { title: 'Canción 7', artist: 'Artista 7', cover: '', src: '', quote: 'Frase especial dedicada para la canción 07.' },
+        { title: 'Canción 8', artist: 'Artista 8', cover: '', src: '', quote: 'Frase especial dedicada para la canción 08.' },
+        { title: 'Canción 9', artist: 'Artista 9', cover: '', src: '', quote: 'Frase especial dedicada para la canción 09.' },
+        { title: 'Canción 10', artist: 'Artista 10', cover: '', src: '', quote: 'Frase especial dedicada para la canción 10.' },
+        { title: 'Canción 11', artist: 'Artista 11', cover: '', src: '', quote: 'Frase especial dedicada para la canción 11.' }
     ];
 
     const viewEl = document.getElementById('view-music');
@@ -20,12 +36,36 @@ export function initMusic() {
     const prevBtn = document.getElementById('music-prev-btn');
     const nextBtn = document.getElementById('music-next-btn');
 
-    const modal = document.getElementById('music-quote-modal');
-    const backdrop = document.getElementById('music-modal-backdrop');
-    const closeBtn = document.getElementById('music-modal-close');
-    const modalSong = document.getElementById('music-modal-song');
-    const modalArtist = document.getElementById('music-modal-artist');
-    const modalQuote = document.getElementById('music-modal-quote');
+    const modal = document.getElementById('music-player-modal');
+    const backdrop = document.getElementById('player-modal-backdrop');
+    const closeBtn = document.getElementById('player-close-btn');
+    const minimizeBtn = document.getElementById('player-minimize-btn');
+    const coverEl = document.getElementById('player-cover');
+    const titleEl = document.getElementById('player-modal-title');
+    const artistEl = document.getElementById('player-modal-artist');
+    const seekEl = document.getElementById('player-seek');
+    const currentTimeEl = document.getElementById('player-current-time');
+    const durationEl = document.getElementById('player-duration');
+    const prevTrackBtn = document.getElementById('player-prev-track');
+    const playToggleBtn = document.getElementById('player-play-toggle');
+    const nextTrackBtn = document.getElementById('player-next-track');
+    const commentBtn = document.getElementById('player-comment-btn');
+
+    const commentModal = document.getElementById('music-comment-modal');
+    const commentBackdrop = document.getElementById('comment-modal-backdrop');
+    const commentCloseBtn = document.getElementById('comment-modal-close');
+    const commentTitleEl = document.getElementById('comment-modal-title');
+    const commentArtistEl = document.getElementById('comment-modal-artist');
+    const commentQuoteEl = document.getElementById('comment-modal-quote');
+
+    const miniPlayerEl = document.getElementById('music-mini-player');
+    const miniExpandEl = document.getElementById('mini-player-expand');
+    const miniCoverEl = document.getElementById('mini-player-cover');
+    const miniTitleEl = document.getElementById('mini-player-title');
+    const miniArtistEl = document.getElementById('mini-player-artist');
+    const miniPlayBtn = document.getElementById('mini-player-play');
+    const miniCloseBtn = document.getElementById('mini-player-close');
+    const miniProgressFillEl = document.getElementById('mini-player-progress-fill');
 
     if (!trackEl || !carouselEl || !modal) return;
 
@@ -33,10 +73,18 @@ export function initMusic() {
     audio.preload = 'metadata';
 
     let activeIndex = 0;
-    let playingIndex = null;
+    let currentTrackIndex = null;
+    let isSeeking = false;
+    let isMinimized = false;
     let touchStartY = 0;
 
     const fmtNum = (i) => String(i + 1).padStart(2, '0');
+    const fmtTime = (sec) => {
+        if (!Number.isFinite(sec) || sec < 0) return '0:00';
+        const m = Math.floor(sec / 60);
+        const s = Math.floor(sec % 60);
+        return `${m}:${String(s).padStart(2, '0')}`;
+    };
 
     const dotButtons = dotsWrap
         ? tracks.map((song, idx) => {
@@ -49,6 +97,85 @@ export function initMusic() {
               return btn;
           })
         : [];
+
+    function syncMiniProgress(pct = 0) {
+        if (!miniProgressFillEl) return;
+        const clamped = Math.max(0, Math.min(100, Number(pct) || 0));
+        miniProgressFillEl.style.width = `${clamped}%`;
+    }
+
+    function syncMiniPlayerTrack(idx) {
+        const song = tracks[idx];
+        if (!song) return;
+
+        if (miniTitleEl) miniTitleEl.textContent = `${fmtNum(idx)} · ${song.title}`;
+        if (miniArtistEl) miniArtistEl.textContent = song.artist;
+        if (miniCoverEl) {
+            miniCoverEl.src = song.cover || defaultCover;
+            miniCoverEl.alt = `Portada de ${song.title}`;
+        }
+    }
+
+    function showMiniPlayer() {
+        if (!miniPlayerEl) return;
+        const idx = currentTrackIndex ?? activeIndex;
+        syncMiniPlayerTrack(idx);
+        isMinimized = true;
+        miniPlayerEl.classList.add('is-visible');
+        miniPlayerEl.setAttribute('aria-hidden', 'false');
+    }
+
+    function hideMiniPlayer() {
+        if (!miniPlayerEl) return;
+        isMinimized = false;
+        miniPlayerEl.classList.remove('is-visible');
+        miniPlayerEl.setAttribute('aria-hidden', 'true');
+    }
+
+    function syncPlayUI() {
+        const playing = !audio.paused && currentTrackIndex !== null;
+        if (playToggleBtn) {
+            playToggleBtn.textContent = playing ? '⏸' : '▶';
+            playToggleBtn.setAttribute('aria-label', playing ? 'Pausar canción' : 'Reproducir canción');
+        }
+        if (miniPlayBtn) {
+            miniPlayBtn.textContent = playing ? '⏸' : '▶';
+            miniPlayBtn.setAttribute('aria-label', playing ? 'Pausar canción' : 'Reproducir canción');
+        }
+    }
+
+    function syncModalTrack(idx) {
+        const song = tracks[idx];
+        if (!song) return;
+
+        if (titleEl) titleEl.textContent = `${fmtNum(idx)} · ${song.title}`;
+        if (artistEl) artistEl.textContent = song.artist;
+        if (coverEl) {
+            coverEl.src = song.cover || defaultCover;
+            coverEl.alt = `Portada de ${song.title}`;
+        }
+        syncMiniPlayerTrack(idx);
+    }
+
+    function openCommentModal() {
+        const idx = currentTrackIndex ?? activeIndex;
+        const song = tracks[idx];
+        if (!song || !commentModal) return;
+
+        if (commentTitleEl) commentTitleEl.textContent = `${fmtNum(idx)} · ${song.title}`;
+        if (commentArtistEl) commentArtistEl.textContent = song.artist;
+        if (commentQuoteEl) commentQuoteEl.textContent = `“${song.quote}”`;
+
+        commentModal.classList.add('is-open');
+        commentModal.setAttribute('aria-hidden', 'false');
+        commentCloseBtn?.focus();
+    }
+
+    function closeCommentModal() {
+        if (!commentModal) return;
+        commentModal.classList.remove('is-open');
+        commentModal.setAttribute('aria-hidden', 'true');
+    }
 
     function updatePositions() {
         const items = trackEl.querySelectorAll('.music-view__item');
@@ -91,8 +218,8 @@ export function initMusic() {
         trackEl.innerHTML = '';
 
         tracks.forEach((song, idx) => {
-            const isPlaying = playingIndex === idx && !audio.paused;
-            const row = document.createElement('div');
+            const row = document.createElement('button');
+            row.type = 'button';
             row.className = 'music-view__item';
             row.dataset.index = String(idx);
 
@@ -103,18 +230,6 @@ export function initMusic() {
                         <span class="music-view__song">${song.title}</span>
                         <span class="music-view__artist">${song.artist}</span>
                     </div>
-                </div>
-                <div class="music-view__actions">
-                    <button type="button" class="music-view__btn ${isPlaying ? 'is-playing' : ''}"
-                        data-action="play" data-index="${idx}"
-                        aria-label="${isPlaying ? 'Pausar' : 'Reproducir'} ${song.title}">
-                        ${isPlaying ? '⏸' : '▶'}
-                    </button>
-                    <button type="button" class="music-view__btn"
-                        data-action="quote" data-index="${idx}"
-                        aria-label="Ver frase de ${song.title}">
-                        💬
-                    </button>
                 </div>
             `;
 
@@ -130,65 +245,164 @@ export function initMusic() {
         updatePositions();
     }
 
-    function togglePlay(idx) {
+    function openPlayerModal() {
+        const idx = currentTrackIndex ?? activeIndex;
+        syncModalTrack(idx);
+        hideMiniPlayer();
+        modal.classList.add('is-open');
+        modal.setAttribute('aria-hidden', 'false');
+        playToggleBtn?.focus();
+    }
+
+    function closePlayerModal() {
+        closeCommentModal();
+        hideMiniPlayer();
+        modal.classList.remove('is-open');
+        modal.setAttribute('aria-hidden', 'true');
+        audio.pause();
+        syncPlayUI();
+    }
+
+    function minimizePlayerModal() {
+        closeCommentModal();
+        modal.classList.remove('is-open');
+        modal.setAttribute('aria-hidden', 'true');
+        showMiniPlayer();
+        syncPlayUI();
+    }
+
+    function togglePlayPause() {
+        if (currentTrackIndex === null) {
+            selectAndPlayTrack(activeIndex);
+            return;
+        }
+        const song = tracks[currentTrackIndex];
+        if (!song?.src) return;
+
+        if (audio.paused) {
+            audio.play().catch(() => {});
+        } else {
+            audio.pause();
+        }
+        syncPlayUI();
+    }
+
+    function selectAndPlayTrack(idx) {
         const song = tracks[idx];
         if (!song) return;
 
         setIndex(idx);
+        syncModalTrack(idx);
+        openPlayerModal();
 
-        if (playingIndex === idx && !audio.paused) {
+        if (currentTrackIndex !== idx) {
+            currentTrackIndex = idx;
             audio.pause();
-            render();
-            return;
-        }
-
-        if (playingIndex !== idx) {
-            playingIndex = idx;
-            if (song.src) audio.src = song.src;
+            syncMiniProgress(0);
+            if (song.src) {
+                audio.src = song.src;
+                audio.currentTime = 0;
+            } else {
+                audio.removeAttribute('src');
+                if (currentTimeEl) currentTimeEl.textContent = '0:00';
+                if (durationEl) durationEl.textContent = '0:00';
+                if (seekEl) seekEl.value = '0';
+            }
         }
 
         if (song.src) {
             audio.play().catch(() => {});
         }
-
-        render();
-    }
-
-    function openModal(idx) {
-        const song = tracks[idx];
-        if (!song) return;
-
-        modalSong.textContent = `${fmtNum(idx)} · ${song.title}`;
-        modalArtist.textContent = song.artist;
-        modalQuote.textContent = `“${song.quote}”`;
-
-        modal.classList.add('is-open');
-        modal.setAttribute('aria-hidden', 'false');
-        closeBtn?.focus();
-    }
-
-    function closeModal() {
-        modal.classList.remove('is-open');
-        modal.setAttribute('aria-hidden', 'true');
+        syncPlayUI();
     }
 
     trackEl.addEventListener('click', (e) => {
-        const btn = e.target.closest('button[data-action]');
-        if (btn) {
-            e.stopPropagation();
-            const idx = Number(btn.dataset.index);
-            if (btn.dataset.action === 'play') togglePlay(idx);
-            if (btn.dataset.action === 'quote') openModal(idx);
-            return;
-        }
-
         const item = e.target.closest('.music-view__item');
-        if (item) {
-            const idx = Number(item.dataset.index);
-            if (idx === activeIndex) togglePlay(idx);
-            else setIndex(idx);
+        if (!item) return;
+        const idx = Number(item.dataset.index);
+        selectAndPlayTrack(idx);
+    });
+
+    playToggleBtn?.addEventListener('click', togglePlayPause);
+    miniPlayBtn?.addEventListener('click', (e) => {
+        e.stopPropagation();
+        togglePlayPause();
+    });
+
+    miniCloseBtn?.addEventListener('click', (e) => {
+        e.stopPropagation();
+        closePlayerModal();
+    });
+
+    miniExpandEl?.addEventListener('click', () => {
+        if (!isMinimized) return;
+        openPlayerModal();
+    });
+
+    miniExpandEl?.addEventListener('keydown', (e) => {
+        if (!isMinimized) return;
+        if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openPlayerModal();
         }
     });
+
+    prevTrackBtn?.addEventListener('click', () => {
+        const base = currentTrackIndex ?? activeIndex;
+        const prevIdx = (base - 1 + tracks.length) % tracks.length;
+        selectAndPlayTrack(prevIdx);
+    });
+
+    nextTrackBtn?.addEventListener('click', () => {
+        const base = currentTrackIndex ?? activeIndex;
+        const nextIdx = (base + 1) % tracks.length;
+        selectAndPlayTrack(nextIdx);
+    });
+
+    seekEl?.addEventListener('input', () => {
+        isSeeking = true;
+        if (Number.isFinite(audio.duration) && audio.duration > 0) {
+            const pct = Number(seekEl.value) / 100;
+            if (currentTimeEl) currentTimeEl.textContent = fmtTime(pct * audio.duration);
+            syncMiniProgress(Number(seekEl.value));
+        }
+    });
+
+    seekEl?.addEventListener('change', () => {
+        if (Number.isFinite(audio.duration) && audio.duration > 0) {
+            const pct = Number(seekEl.value) / 100;
+            audio.currentTime = pct * audio.duration;
+            syncMiniProgress(pct * 100);
+        }
+        isSeeking = false;
+    });
+
+    audio.addEventListener('loadedmetadata', () => {
+        if (durationEl) durationEl.textContent = fmtTime(audio.duration);
+    });
+
+    audio.addEventListener('timeupdate', () => {
+        if (!Number.isFinite(audio.duration) || audio.duration <= 0) return;
+        const pct = (audio.currentTime / audio.duration) * 100;
+        if (!isSeeking) {
+            if (seekEl) seekEl.value = String(pct);
+            if (currentTimeEl) currentTimeEl.textContent = fmtTime(audio.currentTime);
+        }
+        syncMiniProgress(pct);
+        if (durationEl) durationEl.textContent = fmtTime(audio.duration);
+    });
+
+    audio.addEventListener('play', syncPlayUI);
+    audio.addEventListener('pause', syncPlayUI);
+    audio.addEventListener('ended', () => {
+        const base = currentTrackIndex ?? activeIndex;
+        const nextIdx = (base + 1) % tracks.length;
+        selectAndPlayTrack(nextIdx);
+    });
+
+    commentBtn?.addEventListener('click', openCommentModal);
+    commentCloseBtn?.addEventListener('click', closeCommentModal);
+    commentBackdrop?.addEventListener('click', closeCommentModal);
 
     prevBtn?.addEventListener('click', () => setIndex(activeIndex - 1));
     nextBtn?.addEventListener('click', () => setIndex(activeIndex + 1));
@@ -210,18 +424,17 @@ export function initMusic() {
         }
     }, { passive: true });
 
-    closeBtn?.addEventListener('click', closeModal);
-    backdrop?.addEventListener('click', closeModal);
+    minimizeBtn?.addEventListener('click', minimizePlayerModal);
+    closeBtn?.addEventListener('click', closePlayerModal);
+    backdrop?.addEventListener('click', closePlayerModal);
 
     document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && modal.classList.contains('is-open')) {
-            closeModal();
+        if (e.key !== 'Escape') return;
+        if (commentModal?.classList.contains('is-open')) {
+            closeCommentModal();
+        } else if (modal.classList.contains('is-open')) {
+            closePlayerModal();
         }
-    });
-
-    audio.addEventListener('ended', () => {
-        setIndex(activeIndex + 1);
-        togglePlay(activeIndex);
     });
 
     if (viewEl) {
@@ -239,4 +452,5 @@ export function initMusic() {
 
     activeIndex = 0;
     render();
+    syncPlayUI();
 }

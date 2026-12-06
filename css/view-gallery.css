@@ -67,6 +67,15 @@
     justify-content: center;
 }
 
+.gallery-view__counter {
+    margin: 8px 0 2px;
+    text-align: center;
+    font-size: 0.85rem;
+    letter-spacing: 0.12em;
+    color: #f6d59a;
+    opacity: 0.95;
+}
+
 .gallery-view__dot {
     width: 9px;
     height: 9px;
