@@ -15,6 +15,7 @@
     <link rel="stylesheet" href="css/view-menu.css" />
     <link rel="stylesheet" href="css/view-gallery.css" />
     <link rel="stylesheet" href="css/view-music.css" />
+    <link rel="stylesheet" href="css/view-tiempo.css" />
 </head>
 
 <body>
@@ -101,7 +102,7 @@
                         <span class="menu-view__icon" aria-hidden="true">♪</span>
                         <span>Música</span>
                     </button>
-                    <button type="button" class="menu-view__item" data-menu-soon="Tiempo">
+                    <button type="button" class="menu-view__item" data-target-view="view-tiempo">
                         <span class="menu-view__icon" aria-hidden="true">◷</span>
                         <span>Tiempo</span>
                     </button>
@@ -179,6 +180,88 @@
                 </div>
 
                 <div id="music-dots" class="music-view__dots" aria-label="Seleccionar canción"></div>
+            </div>
+
+            <!-- VISTA 6: TIEMPO -->
+            <div id="view-tiempo" class="view tiempo-view">
+                <div class="tiempo-view__top">
+                    <button type="button" class="view-back-btn tiempo-view__back" data-target-view="view-menu"
+                        aria-label="Volver al menú">‹</button>
+                    <div class="magic-title">
+                        <h2>Nuestro Tiempo</h2>
+                        <span class="sparkle s1" aria-hidden="true">✦</span>
+                        <span class="sparkle s2" aria-hidden="true">•</span>
+                        <span class="sparkle s3" aria-hidden="true">✦</span>
+                        <span class="sparkle s4" aria-hidden="true">•</span>
+                    </div>
+                    <p class="tiempo-view__subtitle">El tiempo que llevamos juntos</p>
+                </div>
+
+                <div class="tiempo-view__body">
+                    <article class="tiempo-card" data-milestone="hablar">
+                        <h3 class="tiempo-card__title">Desde que empezamos a hablar</h3>
+                        <span class="tiempo-card__date" id="tiempo-fecha-hablar">11-06-2021</span>
+
+                        <div class="tiempo-card__grid" aria-label="Tiempo desde que empezamos a hablar">
+                            <div class="tiempo-box">
+                                <span class="tiempo-box__value" id="hablar-dias">0</span>
+                                <span class="tiempo-box__label">Días</span>
+                            </div>
+                            <div class="tiempo-box">
+                                <span class="tiempo-box__value" id="hablar-horas">00</span>
+                                <span class="tiempo-box__label">Horas</span>
+                            </div>
+                            <div class="tiempo-box">
+                                <span class="tiempo-box__value" id="hablar-min">00</span>
+                                <span class="tiempo-box__label">Min</span>
+                            </div>
+                            <div class="tiempo-box">
+                                <span class="tiempo-box__value" id="hablar-seg">00</span>
+                                <span class="tiempo-box__label">Seg</span>
+                            </div>
+                        </div>
+
+                        <button type="button" class="tiempo-note-btn" data-open-tiempo-modal="hablar">
+                            <span class="tiempo-note-btn__heart" aria-hidden="true">♡</span>
+                            <span>Ver nota</span>
+                        </button>
+                    </article>
+
+                    <article class="tiempo-card" data-milestone="novios">
+                        <h3 class="tiempo-card__title">
+                            Desde que somos novios <span class="tiempo-card__heart" aria-hidden="true">♡</span>
+                        </h3>
+                        <span class="tiempo-card__date" id="tiempo-fecha-novios">16-06-2021</span>
+
+                        <div class="tiempo-card__grid" aria-label="Tiempo desde que somos novios">
+                            <div class="tiempo-box">
+                                <span class="tiempo-box__value" id="novios-dias">0</span>
+                                <span class="tiempo-box__label">Días</span>
+                            </div>
+                            <div class="tiempo-box">
+                                <span class="tiempo-box__value" id="novios-horas">00</span>
+                                <span class="tiempo-box__label">Horas</span>
+                            </div>
+                            <div class="tiempo-box">
+                                <span class="tiempo-box__value" id="novios-min">00</span>
+                                <span class="tiempo-box__label">Min</span>
+                            </div>
+                            <div class="tiempo-box">
+                                <span class="tiempo-box__value" id="novios-seg">00</span>
+                                <span class="tiempo-box__label">Seg</span>
+                            </div>
+                        </div>
+
+                        <button type="button" class="tiempo-note-btn" data-open-tiempo-modal="novios">
+                            <span class="tiempo-note-btn__heart" aria-hidden="true">♡</span>
+                            <span>Ver nota</span>
+                        </button>
+                    </article>
+
+                    <p class="tiempo-view__footer-msg" id="tiempo-footer-message">
+                        Cada segundo a tu lado vale la pena
+                    </p>
+                </div>
             </div>
 
             <!-- MINI REPRODUCTOR ANCLADO DENTRO DE LA TARJETA -->
@@ -282,22 +365,50 @@
         </div>
     </div>
 
+    <!-- MODAL DE NOTA DE TIEMPO -->
+    <div id="tiempo-modal" class="music-modal tiempo-modal" aria-hidden="true" role="dialog" aria-modal="true"
+        aria-labelledby="tiempo-modal-title">
+        <div id="tiempo-modal-backdrop" class="music-modal__backdrop"></div>
+        <div class="tiempo-modal__card">
+            <button type="button" id="tiempo-modal-close" class="view-back-btn tiempo-modal__close"
+                aria-label="Cerrar nota">&times;</button>
+
+            <div class="tiempo-modal__icon-wrap" aria-hidden="true">
+                <span id="tiempo-modal-icon" class="tiempo-modal__icon">♡</span>
+            </div>
+
+            <h3 id="tiempo-modal-title" class="tiempo-modal__title"></h3>
+            <span id="tiempo-modal-date" class="tiempo-modal__date"></span>
+            <p id="tiempo-modal-text" class="tiempo-modal__text"></p>
+        </div>
+    </div>
+
     <script type="module">
         import { initEffects } from './js/effects.js';
         import { initRouter } from './js/router.js';
         import { initGallery } from './js/gallery.js';
         import { initMusic } from './js/music.js';
+        import { initTiempo } from './js/tiempo.js';
 
         initEffects();
         initRouter();
         initGallery();
         initMusic();
+        initTiempo();
 
         const menuStatus = document.getElementById('menuStatus');
         document.querySelectorAll('[data-menu-soon]').forEach((btn) => {
             btn.addEventListener('click', () => {
                 if (menuStatus) {
                     menuStatus.textContent = `${btn.dataset.menuSoon}: módulo listo para armar cuando quieras.`;
+                }
+            });
+        });
+
+        document.querySelectorAll('[data-target-view]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                if (menuStatus) {
+                    menuStatus.textContent = '';
                 }
             });
         });
