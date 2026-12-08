@@ -104,6 +104,14 @@ export function initMusic() {
         miniProgressFillEl.style.width = `${clamped}%`;
     }
 
+    function resetTrackProgressUI() {
+        isSeeking = false;
+        if (seekEl) seekEl.value = '0';
+        if (currentTimeEl) currentTimeEl.textContent = '0:00';
+        if (durationEl) durationEl.textContent = '0:00';
+        syncMiniProgress(0);
+    }
+
     function syncMiniPlayerTrack(idx) {
         const song = tracks[idx];
         if (!song) return;
@@ -251,7 +259,6 @@ export function initMusic() {
         hideMiniPlayer();
         modal.classList.add('is-open');
         modal.setAttribute('aria-hidden', 'false');
-        playToggleBtn?.focus();
     }
 
     function closePlayerModal() {
@@ -288,25 +295,28 @@ export function initMusic() {
     }
 
     function selectAndPlayTrack(idx) {
-        const song = tracks[idx];
+        const total = tracks.length;
+        const normalizedIdx = ((idx % total) + total) % total;
+        const song = tracks[normalizedIdx];
         if (!song) return;
 
-        setIndex(idx);
-        syncModalTrack(idx);
+        const isNewTrack = currentTrackIndex !== normalizedIdx;
+
+        currentTrackIndex = normalizedIdx;
+        setIndex(normalizedIdx);
+        syncModalTrack(normalizedIdx);
         openPlayerModal();
 
-        if (currentTrackIndex !== idx) {
-            currentTrackIndex = idx;
+        if (isNewTrack) {
             audio.pause();
-            syncMiniProgress(0);
+            resetTrackProgressUI();
+
             if (song.src) {
                 audio.src = song.src;
                 audio.currentTime = 0;
+                audio.load();
             } else {
                 audio.removeAttribute('src');
-                if (currentTimeEl) currentTimeEl.textContent = '0:00';
-                if (durationEl) durationEl.textContent = '0:00';
-                if (seekEl) seekEl.value = '0';
             }
         }
 
@@ -349,14 +359,12 @@ export function initMusic() {
 
     prevTrackBtn?.addEventListener('click', () => {
         const base = currentTrackIndex ?? activeIndex;
-        const prevIdx = (base - 1 + tracks.length) % tracks.length;
-        selectAndPlayTrack(prevIdx);
+        selectAndPlayTrack(base - 1);
     });
 
     nextTrackBtn?.addEventListener('click', () => {
         const base = currentTrackIndex ?? activeIndex;
-        const nextIdx = (base + 1) % tracks.length;
-        selectAndPlayTrack(nextIdx);
+        selectAndPlayTrack(base + 1);
     });
 
     seekEl?.addEventListener('input', () => {
@@ -396,8 +404,7 @@ export function initMusic() {
     audio.addEventListener('pause', syncPlayUI);
     audio.addEventListener('ended', () => {
         const base = currentTrackIndex ?? activeIndex;
-        const nextIdx = (base + 1) % tracks.length;
-        selectAndPlayTrack(nextIdx);
+        selectAndPlayTrack(base + 1);
     });
 
     commentBtn?.addEventListener('click', openCommentModal);
