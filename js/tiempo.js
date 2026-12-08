@@ -1,16 +1,16 @@
 const TIEMPO_CONFIG = {
   hablar: {
     titulo: 'Desde que empezamos a hablar',
-    fecha: '11-06-2021',
-    startIso: '2021-06-11T00:00:00',
+    fecha: '30-09-2026',
+    startIso: '2026-09-30T00:00:00',
     icono: '♡',
     mensaje:
       'Desde ese primer hola cada conversación se volvió mi parte favorita del día. Gracias por tanta confianza, risas y momentos que guardo con cariño.'
   },
   novios: {
     titulo: 'Desde que somos novios',
-    fecha: '16-06-2021',
-    startIso: '2021-06-16T00:00:00',
+    fecha: '11-11-2026',
+    startIso: '2026-11-11T00:00:00',
     icono: '♡',
     mensaje:
       'Elegirnos cada día ha sido lo más bonito. Cada día, hora, minuto y segundo a tu lado construye la historia que más quiero vivir.'

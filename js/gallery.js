@@ -1,16 +1,16 @@
 export function initGallery() {
     const photos = [
-        { src: 'FOTOS/foto1.jpg', label: 'Foto 1', title: 'Recuerdo 1', message: 'Aquí va tu mensaje dedicado para esta primera foto.' },
-        { src: 'FOTOS/foto2.jpg', label: 'Foto 2', title: 'Recuerdo 2', message: 'Cada vez que veo esta foto vuelvo a sentir la misma calma a tu lado.' },
-        { src: 'FOTOS/foto3.jpg', label: 'Foto 3', title: 'Recuerdo 3', message: 'Un instante favorito que guardo cerquita en el corazón.' },
-        { src: 'FOTOS/foto4.jpg', label: 'Foto 4', title: 'Recuerdo 4', message: 'Contigo los días simples se vuelven inolvidables.' },
-        { src: 'FOTOS/foto5.jpg', label: 'Foto 5', title: 'Recuerdo 5', message: 'Gracias por cada risa, cada abrazo y cada momento compartido.' },
-        { src: 'FOTOS/foto6.jpg', label: 'Foto 6', title: 'Recuerdo 6', message: 'Por todo lo que ya hemos vivido y lo mucho que nos falta por recorrer.' },
-        { src: 'FOTOS/foto7.jpg', label: 'Foto 7', title: 'Recuerdo 7', message: 'Hay miradas que dicen más que mil palabras, y esta es una de ellas.' },
-        { src: 'FOTOS/foto8.jpg', label: 'Foto 8', title: 'Recuerdo 8', message: 'Mi lugar favorito siempre será el que compartimos tú y yo.' },
-        { src: 'FOTOS/foto9.jpg', label: 'Foto 9', title: 'Recuerdo 9', message: 'Amo la complicidad que tenemos y cómo me haces sonreír sin intentarlo.' },
-        { src: 'FOTOS/foto10.jpg', label: 'Foto 10', title: 'Recuerdo 10', message: 'Guardar este momento aquí es mi forma de revivir lo bonito que eres.' },
-        { src: 'FOTOS/foto11.jpg', label: 'Foto 11', title: 'Recuerdo 11', message: 'Hoy, mañana y siempre, elijo seguir escribiendo nuestra historia contigo.' }
+        { src: 'FOTOS/8.jpeg', label: 'Foto 1', title: 'TU ESENCIA', message: 'Tienes esa forma tan tuya de suavizarlo todo con solo estar presente.' },
+        { src: 'FOTOS/15.jpeg', label: 'Foto 2', title: 'LO QUE ME GUSTA DE TI', message: 'Me enamora tu manera sincera de mirar y de hacerme sentir acompañado.' },
+        { src: 'FOTOS/19.jpeg', label: 'Foto 3', title: 'TU LUZ PROPIA', message: 'Brillas sin esfuerzo, y a mí me encanta estar cerca para verlo.' },
+        { src: 'FOTOS/3.jpeg', label: 'Foto 4', title: 'MI CARIÑO POR TI', message: 'Es un querer tranquilo, firme y hondo que crece sin pedir permiso.' },
+        { src: 'FOTOS/11.jpeg', label: 'Foto 5', title: 'TU FORMA DE SER', message: 'Admiro tu ternura, tu fuerza y lo auténtica que eres en cada detalle.' },
+        { src: 'FOTOS/12.jpeg', label: 'Foto 6', title: 'AMARTE ASÍ', message: 'Te quiero en lo grande y en lo pequeño, en los días claros y en los nublados.' },
+        { src: 'FOTOS/4.jpeg', label: 'Foto 7', title: 'TODO LO QUE ERES', message: 'Cada rasgo tuyo, cada gesto y cada palabra me recuerdan por qué te elijo.' },
+        { src: 'FOTOS/25.jpeg', label: 'Foto 8', title: 'MI LUGAR EN TI', message: 'Tener un espacio en tu vida es de los regalos más lindos que me han dado.' },
+        { src: 'FOTOS/26.jpeg', label: 'Foto 9', title: 'QUIEN ERES PARA MÍ', message: 'Eres mi calma, mi alegría más cercana y la persona que quiero cuidar.' },
+        { src: 'FOTOS/27.jpeg', label: 'Foto 10', title: 'ESTE AMOR', message: 'Lo que siento por ti no necesita adornos: es real, noble y profundo.' },
+        { src: 'FOTOS/22.jpeg', label: 'Foto 11', title: 'SIEMPRE TÚ', message: 'Si algo tengo claro es lo mucho que te quiero y lo valiosa que eres para mí.' }
     ];
 
     const photoImg = document.getElementById('galleryPhotoImg');

@@ -16,17 +16,17 @@ export function initMusic() {
         );
 
     const tracks = [
-        { title: 'Canción 1', artist: 'Artista 1', cover: '', src: './CANCIONES/BELLOLOVE.mp3', quote: 'Frase especial dedicada para la canción 01.' },
-        { title: 'Canción 2', artist: 'Artista 2', cover: '', src: '', quote: 'Frase especial dedicada para la canción 02.' },
-        { title: 'Canción 3', artist: 'Artista 3', cover: '', src: '', quote: 'Frase especial dedicada para la canción 03.' },
-        { title: 'Canción 4', artist: 'Artista 4', cover: '', src: '', quote: 'Frase especial dedicada para la canción 04.' },
-        { title: 'Canción 5', artist: 'Artista 5', cover: '', src: '', quote: 'Frase especial dedicada para la canción 05.' },
-        { title: 'Canción 6', artist: 'Artista 6', cover: '', src: '', quote: 'Frase especial dedicada para la canción 06.' },
-        { title: 'Canción 7', artist: 'Artista 7', cover: '', src: '', quote: 'Frase especial dedicada para la canción 07.' },
-        { title: 'Canción 8', artist: 'Artista 8', cover: '', src: '', quote: 'Frase especial dedicada para la canción 08.' },
-        { title: 'Canción 9', artist: 'Artista 9', cover: '', src: '', quote: 'Frase especial dedicada para la canción 09.' },
-        { title: 'Canción 10', artist: 'Artista 10', cover: '', src: '', quote: 'Frase especial dedicada para la canción 10.' },
-        { title: 'Canción 11', artist: 'Artista 11', cover: '', src: '', quote: 'Frase especial dedicada para la canción 11.' }
+        { title: 'Bello Love', artist: 'Feid / Lil Supa', cover: './PORTADAS/BELLO-LOVE.png', src: './CANCIONES/BELLOLOVE.mp3', quote: 'Frase especial dedicada para la canción 01.' },
+        { title: 'A Susurros Suaves', artist: 'Rupatrupa', cover: './PORTADAS/A-SUSURROS-SUAVES.png', src: './CANCIONES/ASUSURROSSUAVES.mp3', quote: 'Frase especial dedicada para la canción 02.' },
+        { title: 'Como Tu', artist: 'Klibre / Zona Infame', cover: './PORTADAS/COMO-TU.png', src: './CANCIONES/COMOTU.mp3', quote: 'Frase especial dedicada para la canción 03.' },
+        { title: 'Donde Nadie Pueda Ir', artist: 'Manuel Medrano', cover: './PORTADAS/DONDE-NADIE-PUEDA-IR.png', src: './CANCIONES/DONDENADIEPUEDAIR.mp3', quote: 'Frase especial dedicada para la canción 04.' },
+        { title: 'Eres', artist: 'Café Tacvba', cover: './PORTADAS/ERES.png', src: './CANCIONES/ERES.mp3', quote: 'Frase especial dedicada para la canción 05.' },
+        { title: 'La Vida En Un Beso', artist: 'WarCry', cover: './PORTADAS/LA-VIDA-EN-UN-BESO.png', src: './CANCIONES/LAVIDAENUNBESO.mp3', quote: 'Frase especial dedicada para la canción 06.' },
+        { title: 'Piel', artist: 'Tiago PZK / Ke Personajes', cover: './PORTADAS/PIEL.png', src: './CANCIONES/PIEL.mp3', quote: 'Frase especial dedicada para la canción 07.' },
+        { title: 'Me Gustas Tu', artist: 'Manu Chao', cover: './PORTADAS/ME-GUSTAS-TU.png', src: './CANCIONES/MEGUSTASTU.mp3', quote: 'Frase especial dedicada para la canción 08.' },
+        { title: 'Querer Querernos', artist: 'Canserbero', cover: './PORTADAS/QUERER-QUERERNOS.png', src: './CANCIONES/QUERERQUERERNOS.mp3', quote: 'Frase especial dedicada para la canción 09.' },
+        { title: 'Si Tu No Vas Yo tampoco', artist: 'Nanpa Basico / Apache', cover: './PORTADAS/SI-TU-NO-VAS-YO-TAMPOCO.png', src: './CANCIONES/SITUNOVASYOTAMPOCO.mp3', quote: 'Frase especial dedicada para la canción 10.' },
+        { title: 'Tiroteo', artist: 'Marc Seguí / Rauw Alejandro / Pol Granch', cover: './PORTADAS/TIROTEO.png', src: './CANCIONES/TIROTEO.mp3', quote: 'Frase especial dedicada para la canción 11.' }
     ];
 
     const viewEl = document.getElementById('view-music');
