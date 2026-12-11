@@ -17,6 +17,7 @@
     <link rel="stylesheet" href="css/view-music.css" />
     <link rel="stylesheet" href="css/view-tiempo.css" />
     <link rel="stylesheet" href="css/view-paracuando.css" />
+    <link rel="stylesheet" href="css/view-espacioespecial.css" />
 </head>
 
 <body>
@@ -112,7 +113,7 @@
                         <span>Para Cuando</span>
                     </button>
                     <button type="button" class="menu-view__item menu-view__item--wide"
-                        data-menu-soon="Espacio especial">
+                        data-target-view="view-espacio-especial">
                         <span class="menu-view__icon" aria-hidden="true">♡</span>
                         <span>Espacio especial</span>
                     </button>
@@ -280,47 +281,75 @@
                     <p class="pc-view__subtitle">Elige cómo te sientes hoy</p>
                 </div>
 
-                <div id="paraCuandoGrid" class="pc-grid">
-                    <button type="button" class="pc-mood-btn" data-para-mood="triste" aria-pressed="false">
-                        <span class="pc-mood-btn__icon" aria-hidden="true">♡</span>
-                        <span>Triste</span>
-                    </button>
-                    <button type="button" class="pc-mood-btn" data-para-mood="cansada" aria-pressed="false">
-                        <span class="pc-mood-btn__icon" aria-hidden="true">✦</span>
-                        <span>Cansada</span>
-                    </button>
-                    <button type="button" class="pc-mood-btn" data-para-mood="estresada" aria-pressed="false">
-                        <span class="pc-mood-btn__icon" aria-hidden="true">✿</span>
-                        <span>Estresada</span>
-                    </button>
-                    <button type="button" class="pc-mood-btn" data-para-mood="feliz" aria-pressed="false">
-                        <span class="pc-mood-btn__icon" aria-hidden="true">★</span>
-                        <span>Feliz</span>
-                    </button>
-                    <button type="button" class="pc-mood-btn" data-para-mood="enojada" aria-pressed="false">
-                        <span class="pc-mood-btn__icon" aria-hidden="true">✦</span>
-                        <span>Enojada</span>
-                    </button>
-                    <button type="button" class="pc-mood-btn" data-para-mood="sin_animo" aria-pressed="false">
-                        <span class="pc-mood-btn__icon" aria-hidden="true">♡</span>
-                        <span>Sin ánimo</span>
-                    </button>
+                <div class="pc-view__center">
+                    <div id="paraCuandoGrid" class="pc-grid">
+                        <button type="button" class="pc-mood-btn" data-para-mood="triste" aria-pressed="false">
+                            <span class="pc-mood-btn__icon" aria-hidden="true">♡</span>
+                            <span>Triste</span>
+                        </button>
+                        <button type="button" class="pc-mood-btn" data-para-mood="cansada" aria-pressed="false">
+                            <span class="pc-mood-btn__icon" aria-hidden="true">✦</span>
+                            <span>Cansada</span>
+                        </button>
+                        <button type="button" class="pc-mood-btn" data-para-mood="estresada" aria-pressed="false">
+                            <span class="pc-mood-btn__icon" aria-hidden="true">✿</span>
+                            <span>Estresada</span>
+                        </button>
+                        <button type="button" class="pc-mood-btn" data-para-mood="feliz" aria-pressed="false">
+                            <span class="pc-mood-btn__icon" aria-hidden="true">★</span>
+                            <span>Feliz</span>
+                        </button>
+                        <button type="button" class="pc-mood-btn" data-para-mood="enojada" aria-pressed="false">
+                            <span class="pc-mood-btn__icon" aria-hidden="true">✦</span>
+                            <span>Enojada</span>
+                        </button>
+                        <button type="button" class="pc-mood-btn" data-para-mood="sin_animo" aria-pressed="false">
+                            <span class="pc-mood-btn__icon" aria-hidden="true">♡</span>
+                            <span>Sin ánimo</span>
+                        </button>
+                    </div>
+
+                    <p id="paraCuandoEmptyHint" class="pc-empty-hint">
+                        <span class="pc-empty-hint__mark" aria-hidden="true">♡</span>
+                        <span>Toca una opción para abrir tu mensaje</span>
+                    </p>
+                </div>
+            </div>
+
+            <!-- VISTA 8: ESPACIO ESPECIAL -->
+            <div id="view-espacio-especial" class="view ee-view" aria-label="Espacio especial">
+                <div class="ee-view__header">
+                    <button type="button" class="view-back-btn ee-view__back" data-target-view="view-menu"
+                        aria-label="Volver al menú">‹</button>
+                    <div class="magic-title">
+                        <h2>Espacio especial</h2>
+                        <span class="sparkle s1" aria-hidden="true">✦</span>
+                        <span class="sparkle s2" aria-hidden="true">•</span>
+                        <span class="sparkle s3" aria-hidden="true">✦</span>
+                        <span class="sparkle s4" aria-hidden="true">•</span>
+                    </div>
+                    <p class="ee-view__subtitle">Un rincón solo para nosotros dos</p>
                 </div>
 
-                <p id="paraCuandoEmptyHint" class="pc-empty-hint">
-                    <span class="pc-empty-hint__mark" aria-hidden="true">♡</span>
-                    <span>Toca una opción para abrir tu mensaje</span>
-                </p>
+                <div class="ee-view__body">
+                    <h3 class="ee-view__question">¿Quieres seguir compartiendo tu vida conmigo?</h3>
 
-                <article id="paraCuandoCard" class="pc-card" hidden>
-                    <div class="pc-card__top">
-                        <div id="paraCuandoIcon" class="pc-card__badge" aria-hidden="true">♡</div>
-                        <h3 id="paraCuandoTitle" class="pc-card__title"></h3>
-                        <p id="paraCuandoSubtitle" class="pc-card__subtitle"></p>
+                    <div id="espacioArena" class="ee-arena">
+                        <button type="button" id="espacioYesBtn" class="ee-btn ee-btn--yes">
+                            <span>Sí</span>
+                            <span class="ee-btn__heart" aria-hidden="true">♡</span>
+                        </button>
+                        <button type="button" id="espacioNoBtn" class="ee-btn ee-btn--no">
+                            <span>No</span>
+                        </button>
                     </div>
-                    <p id="paraCuandoMessage" class="pc-card__message"></p>
-                    <button id="paraCuandoNextBtn" type="button" class="pc-card__next">✦ Otro mensaje</button>
-                </article>
+
+                    <p class="ee-view__footer-hint">
+                        <span aria-hidden="true">♡</span>
+                        <span>Un momento para recordar toda la vida</span>
+                        <span aria-hidden="true">♡</span>
+                    </p>
+                </div>
             </div>
 
             <!-- MINI REPRODUCTOR ANCLADO DENTRO DE LA TARJETA -->
@@ -348,6 +377,54 @@
             </div>
         </section>
     </main>
+
+    <!-- VENTANA EMERGENTE: ESPACIO ESPECIAL -->
+    <div id="espacioModal" class="ee-modal" aria-hidden="true" role="dialog" aria-modal="true"
+        aria-labelledby="espacioModalTitle">
+        <div id="espacioBackdrop" class="ee-modal__backdrop"></div>
+        <article class="ee-modal__card">
+            <button type="button" id="espacioCloseBtn" class="ee-modal__close"
+                aria-label="Cerrar ventana">&times;</button>
+
+            <div class="ee-modal__emblem" aria-hidden="true">
+                <span class="ee-modal__flourish"></span>
+                <span class="ee-modal__gold-heart">♥</span>
+                <span class="ee-modal__flourish ee-modal__flourish--right"></span>
+            </div>
+
+            <h3 id="espacioModalTitle" class="ee-modal__title">
+                <span class="ee-modal__sparkle" aria-hidden="true">✦</span>
+                <span>Sabía que dirías que sí</span>
+                <span class="ee-modal__sparkle" aria-hidden="true">✦</span>
+            </h3>
+
+            <div class="ee-modal__message-box">
+                <p id="espacioModalMessage" class="ee-modal__message"></p>
+            </div>
+
+            <div class="ee-modal__bottom-ornament" aria-hidden="true">
+                <span></span>
+                <span>✦</span>
+                <span></span>
+            </div>
+        </article>
+    </div>
+
+    <!-- VENTANA EMERGENTE: PARA CUANDO... -->
+    <div id="paraCuandoModal" class="pc-modal" aria-hidden="true" role="dialog" aria-modal="true"
+        aria-labelledby="paraCuandoTitle">
+        <div id="paraCuandoBackdrop" class="pc-modal__backdrop"></div>
+        <article id="paraCuandoCard" class="pc-card">
+            <button type="button" id="paraCuandoCloseBtn" class="pc-card__close"
+                aria-label="Cerrar mensaje">&times;</button>
+            <div class="pc-card__top">
+                <div id="paraCuandoIcon" class="pc-card__badge" aria-hidden="true">♡</div>
+                <h3 id="paraCuandoTitle" class="pc-card__title"></h3>
+                <p id="paraCuandoSubtitle" class="pc-card__subtitle"></p>
+            </div>
+            <p id="paraCuandoMessage" class="pc-card__message"></p>
+        </article>
+    </div>
 
     <!-- MODAL DE RECUERDO -->
     <div id="memoryModal" class="memory-modal" aria-hidden="true" role="dialog" aria-modal="true"
@@ -449,6 +526,7 @@
         import { initMusic } from './js/music.js';
         import { initTiempo } from './js/tiempo.js';
         import { initParaCuando } from './js/paracuando.js';
+        import { initEspacioEspecial } from './js/espacioespecial.js';
 
         initEffects();
         initRouter();
@@ -456,6 +534,7 @@
         initMusic();
         initTiempo();
         initParaCuando();
+        initEspacioEspecial();
 
         const menuStatus = document.getElementById('menuStatus');
         document.querySelectorAll('[data-menu-soon]').forEach((btn) => {
