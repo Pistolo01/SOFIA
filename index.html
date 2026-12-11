@@ -16,6 +16,7 @@
     <link rel="stylesheet" href="css/view-gallery.css" />
     <link rel="stylesheet" href="css/view-music.css" />
     <link rel="stylesheet" href="css/view-tiempo.css" />
+    <link rel="stylesheet" href="css/view-paracuando.css" />
 </head>
 
 <body>
@@ -106,9 +107,9 @@
                         <span class="menu-view__icon" aria-hidden="true">◷</span>
                         <span>Tiempo</span>
                     </button>
-                    <button type="button" class="menu-view__item" data-menu-soon="Calendario">
-                        <span class="menu-view__icon" aria-hidden="true">✧</span>
-                        <span>Calendario</span>
+                    <button type="button" class="menu-view__item" data-target-view="view-para-cuando">
+                        <span class="menu-view__icon" aria-hidden="true">✦</span>
+                        <span>Para Cuando</span>
                     </button>
                     <button type="button" class="menu-view__item menu-view__item--wide"
                         data-menu-soon="Espacio especial">
@@ -264,6 +265,64 @@
                 </div>
             </div>
 
+            <!-- VISTA 7: PARA CUANDO... -->
+            <div id="view-para-cuando" class="view pc-view" aria-label="Para Cuando">
+                <div class="pc-view__header">
+                    <button type="button" class="view-back-btn pc-view__back" data-target-view="view-menu"
+                        aria-label="Volver al menú">‹</button>
+                    <div class="magic-title">
+                        <h2>Para Cuando...</h2>
+                        <span class="sparkle s1" aria-hidden="true">✦</span>
+                        <span class="sparkle s2" aria-hidden="true">•</span>
+                        <span class="sparkle s3" aria-hidden="true">✦</span>
+                        <span class="sparkle s4" aria-hidden="true">•</span>
+                    </div>
+                    <p class="pc-view__subtitle">Elige cómo te sientes hoy</p>
+                </div>
+
+                <div id="paraCuandoGrid" class="pc-grid">
+                    <button type="button" class="pc-mood-btn" data-para-mood="triste" aria-pressed="false">
+                        <span class="pc-mood-btn__icon" aria-hidden="true">♡</span>
+                        <span>Triste</span>
+                    </button>
+                    <button type="button" class="pc-mood-btn" data-para-mood="cansada" aria-pressed="false">
+                        <span class="pc-mood-btn__icon" aria-hidden="true">✦</span>
+                        <span>Cansada</span>
+                    </button>
+                    <button type="button" class="pc-mood-btn" data-para-mood="estresada" aria-pressed="false">
+                        <span class="pc-mood-btn__icon" aria-hidden="true">✿</span>
+                        <span>Estresada</span>
+                    </button>
+                    <button type="button" class="pc-mood-btn" data-para-mood="feliz" aria-pressed="false">
+                        <span class="pc-mood-btn__icon" aria-hidden="true">★</span>
+                        <span>Feliz</span>
+                    </button>
+                    <button type="button" class="pc-mood-btn" data-para-mood="enojada" aria-pressed="false">
+                        <span class="pc-mood-btn__icon" aria-hidden="true">✦</span>
+                        <span>Enojada</span>
+                    </button>
+                    <button type="button" class="pc-mood-btn" data-para-mood="sin_animo" aria-pressed="false">
+                        <span class="pc-mood-btn__icon" aria-hidden="true">♡</span>
+                        <span>Sin ánimo</span>
+                    </button>
+                </div>
+
+                <p id="paraCuandoEmptyHint" class="pc-empty-hint">
+                    <span class="pc-empty-hint__mark" aria-hidden="true">♡</span>
+                    <span>Toca una opción para abrir tu mensaje</span>
+                </p>
+
+                <article id="paraCuandoCard" class="pc-card" hidden>
+                    <div class="pc-card__top">
+                        <div id="paraCuandoIcon" class="pc-card__badge" aria-hidden="true">♡</div>
+                        <h3 id="paraCuandoTitle" class="pc-card__title"></h3>
+                        <p id="paraCuandoSubtitle" class="pc-card__subtitle"></p>
+                    </div>
+                    <p id="paraCuandoMessage" class="pc-card__message"></p>
+                    <button id="paraCuandoNextBtn" type="button" class="pc-card__next">✦ Otro mensaje</button>
+                </article>
+            </div>
+
             <!-- MINI REPRODUCTOR ANCLADO DENTRO DE LA TARJETA -->
             <div id="music-mini-player" class="music-mini-player" aria-hidden="true" role="region"
                 aria-label="Mini reproductor de música">
@@ -389,12 +448,14 @@
         import { initGallery } from './js/gallery.js';
         import { initMusic } from './js/music.js';
         import { initTiempo } from './js/tiempo.js';
+        import { initParaCuando } from './js/paracuando.js';
 
         initEffects();
         initRouter();
         initGallery();
         initMusic();
         initTiempo();
+        initParaCuando();
 
         const menuStatus = document.getElementById('menuStatus');
         document.querySelectorAll('[data-menu-soon]').forEach((btn) => {
