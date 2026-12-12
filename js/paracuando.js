@@ -3,8 +3,8 @@ const PARA_CUANDO_DATA = {
         label: 'Triste',
         icon: '♡',
         title: 'Cuando el día pesa un poco más',
-        subtitle: 'Si hoy tienes ganas de llorar o el pecho apretado',
-        message: 'No tienes que ser fuerte todo el tiempo conmigo. Si hoy te sientes triste, aquí estoy para escucharte, acompañarte o simplemente quedarme cerquita mientras pasa la tormenta.'
+        subtitle: 'Si hoy el mundo apreta mas de la cuenta',
+        message: 'No tienes que ser fuerte todo el tiempo, si hoy te sientes trise, aquí estoy para ti siempre, cada que lo necesites.'
     },
     cansada: {
         label: 'Cansada',

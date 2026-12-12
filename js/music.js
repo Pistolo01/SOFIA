@@ -16,17 +16,17 @@ export function initMusic() {
         );
 
     const tracks = [
-        { title: 'Bello Love', artist: 'Feid / Lil Supa', cover: './PORTADAS/BELLO-LOVE.png', src: './CANCIONES/BELLOLOVE.mp3', quote: 'Frase especial dedicada para la canción 01.' },
-        { title: 'A Susurros Suaves', artist: 'Rupatrupa', cover: './PORTADAS/A-SUSURROS-SUAVES.png', src: './CANCIONES/ASUSURROSSUAVES.mp3', quote: 'Frase especial dedicada para la canción 02.' },
-        { title: 'Como Tu', artist: 'Klibre / Zona Infame', cover: './PORTADAS/COMO-TU.png', src: './CANCIONES/COMOTU.mp3', quote: 'Frase especial dedicada para la canción 03.' },
-        { title: 'Donde Nadie Pueda Ir', artist: 'Manuel Medrano', cover: './PORTADAS/DONDE-NADIE-PUEDA-IR.png', src: './CANCIONES/DONDENADIEPUEDAIR.mp3', quote: 'Frase especial dedicada para la canción 04.' },
-        { title: 'Eres', artist: 'Café Tacvba', cover: './PORTADAS/ERES.png', src: './CANCIONES/ERES.mp3', quote: 'Frase especial dedicada para la canción 05.' },
-        { title: 'La Vida En Un Beso', artist: 'WarCry', cover: './PORTADAS/LA-VIDA-EN-UN-BESO.png', src: './CANCIONES/LAVIDAENUNBESO.mp3', quote: 'Frase especial dedicada para la canción 06.' },
-        { title: 'Piel', artist: 'Tiago PZK / Ke Personajes', cover: './PORTADAS/PIEL.png', src: './CANCIONES/PIEL.mp3', quote: 'Frase especial dedicada para la canción 07.' },
-        { title: 'Me Gustas Tu', artist: 'Manu Chao', cover: './PORTADAS/ME-GUSTAS-TU.png', src: './CANCIONES/MEGUSTASTU.mp3', quote: 'Frase especial dedicada para la canción 08.' },
-        { title: 'Querer Querernos', artist: 'Canserbero', cover: './PORTADAS/QUERER-QUERERNOS.png', src: './CANCIONES/QUERERQUERERNOS.mp3', quote: 'Frase especial dedicada para la canción 09.' },
-        { title: 'Si Tu No Vas Yo tampoco', artist: 'Nanpa Basico / Apache', cover: './PORTADAS/SI-TU-NO-VAS-YO-TAMPOCO.png', src: './CANCIONES/SITUNOVASYOTAMPOCO.mp3', quote: 'Frase especial dedicada para la canción 10.' },
-        { title: 'Tiroteo', artist: 'Marc Seguí / Rauw Alejandro / Pol Granch', cover: './PORTADAS/TIROTEO.png', src: './CANCIONES/TIROTEO.mp3', quote: 'Frase especial dedicada para la canción 11.' }
+        { title: 'Bello Love', artist: 'Feid / Lil Supa', cover: './PORTADAS/BELLO-LOVE.png', src: './CANCIONES/BELLOLOVE.mp3', quote: 'Me quedo contigo, yo jamás te abandonaría, a tu lado y te regalo toda mi vida, te abrazo si las noches se ponen sombrías.' },
+        { title: 'A Susurros Suaves', artist: 'Rupatrupa', cover: './PORTADAS/A-SUSURROS-SUAVES.png', src: './CANCIONES/ASUSURROSSUAVES.mp3', quote: 'Si fuera azul, que me encierren en tus ojos, si fuera mar, moriría en tus orillas, mamá, enrédame en tu pelo, que el cielo eterno está encerrado en tu mirar' },
+        { title: 'Como Tu', artist: 'Klibre / Zona Infame', cover: './PORTADAS/COMO-TU.png', src: './CANCIONES/COMOTU.mp3', quote: 'Una mujer como tú, que sea tan tú, que me quiera, que me mire y que me bese como tú.' },
+        { title: 'Donde Nadie Pueda Ir', artist: 'Manuel Medrano', cover: './PORTADAS/DONDE-NADIE-PUEDA-IR.png', src: './CANCIONES/DONDENADIEPUEDAIR.mp3', quote: 'Tú eres la única que me pone a bailar, que me pone a sudar, la única que me pone la cabeza andar, el corazón a palpitar.' },
+        { title: 'Eres', artist: 'Café Tacvba', cover: './PORTADAS/ERES.png', src: './CANCIONES/ERES.mp3', quote: 'Aquí estoy a tu lado, y espero aquí sentado hasta el final, no te has imaginado, lo que por tí esperado, pues eres, lo que yo amo en éste mundo, eso eres, cada minuto lo que pienso, eso eres, lo que más cuido en este mundo, eso eres.' },
+        { title: 'La Vida En Un Beso', artist: 'WarCry', cover: './PORTADAS/LA-VIDA-EN-UN-BESO.png', src: './CANCIONES/LAVIDAENUNBESO.mp3', quote: 'Triste mortal, solamente su siervo, loco de amor, es su amor, lo que anhelo, mi bella flor, ruego a Dios, dame el valor, pues sin ella nada soy ni tengo.' },
+        { title: 'Piel', artist: 'Tiago PZK / Ke Personajes', cover: './PORTADAS/PIEL.png', src: './CANCIONES/PIEL.mp3', quote: 'El cielo yo te podría bajar, pero eso no serviría de na, porque vos, bebé, sos una estrella, una mujer tan bella, como ella no hay.' },
+        { title: 'Me Gustas Tu', artist: 'Manu Chao', cover: './PORTADAS/ME-GUSTAS-TU.png', src: './CANCIONES/MEGUSTASTU.mp3', quote: 'Me gusta la mañana, me gustas tú, me gusta el viento, me gustas tú, me gusta soñar, me gustas tú, me gusta la mar, me gustas tú.' },
+        { title: 'Querer Querernos', artist: 'Canserbero', cover: './PORTADAS/QUERER-QUERERNOS.png', src: './CANCIONES/QUERERQUERERNOS.mp3', quote: 'A través de mis ojos tú te vieras, y en mi cuerpo sintieras lo que me inspiras, te vieras con sed de abrazarte, quisieras, ya que esa es la forma como estos ojos te miran.' },
+        { title: 'Si Tu No Vas Yo tampoco', artist: 'Nanpa Basico / Apache', cover: './PORTADAS/SI-TU-NO-VAS-YO-TAMPOCO.png', src: './CANCIONES/SITUNOVASYOTAMPOCO.mp3', quote: 'Dime te amo flaco, no me digas te quiero, mai` por ti vivo, mai` por ti muero.' },
+        { title: 'Tiroteo', artist: 'Marc Seguí / Rauw Alejandro / Pol Granch', cover: './PORTADAS/TIROTEO.png', src: './CANCIONES/TIROTEO.mp3', quote: 'Tú y yo, los dos juntitos frente al mar, sé por dónde quieres ir a parar, aunque mires así, no servirá, si es que nos entendemos sin hablar.' }
     ];
 
     const viewEl = document.getElementById('view-music');

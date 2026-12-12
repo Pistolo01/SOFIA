@@ -5,7 +5,7 @@ const TIEMPO_CONFIG = {
     startIso: '2026-09-30T00:00:00',
     icono: '♡',
     mensaje:
-      'Desde ese primer hola cada conversación se volvió mi parte favorita del día. Gracias por tanta confianza, risas y momentos que guardo con cariño.'
+      'Aquel chiste de la manilla me ha dado el regalo mas valioso que tengo hoy en mi vida, algo que quiero cuidar por el resto de mis días, y ese 30 de septiembre lo voy a llevar guardado siempre en mi corazón.'
   },
   novios: {
     titulo: 'Desde que somos novios',

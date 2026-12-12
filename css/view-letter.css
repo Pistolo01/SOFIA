@@ -19,15 +19,65 @@
     text-align: left;
     font-size: 0.95rem;
     line-height: 1.55;
-    padding-right: 4px;
+    padding-right: 12px;
+
+    /* Desvanecido suave arriba y abajo al hacer scroll */
+    -webkit-mask-image: linear-gradient(
+        to bottom,
+        transparent 0%,
+        #000 8%,
+        #000 90%,
+        transparent 100%
+    );
+    mask-image: linear-gradient(
+        to bottom,
+        transparent 0%,
+        #000 8%,
+        #000 90%,
+        transparent 100%
+    );
+
+    /* Firefox */
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 214, 224, 0.55) transparent;
+}
+
+/* Chrome, Edge, Safari y WebViews */
+.letter-view__body::-webkit-scrollbar {
+    width: 5px;
+}
+
+.letter-view__body::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.06);
+    border-radius: 999px;
+}
+
+.letter-view__body::-webkit-scrollbar-thumb {
+    background: rgba(255, 214, 224, 0.55);
+    border-radius: 999px;
+}
+
+.letter-view__body::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 214, 224, 0.85);
+}
+
+.letter-view__body::-webkit-scrollbar-button {
+    display: none;
+    width: 0;
+    height: 0;
 }
 
 .letter-view__body p {
     margin: 0 0 12px;
 }
 
+.letter-view__body p:first-child {
+    padding-top: 4px;
+}
+
 .letter-view__body p:last-child {
     margin-bottom: 0;
+    padding-bottom: 8px;
 }
 
 .letter-view__footer {
