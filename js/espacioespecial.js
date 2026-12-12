@@ -2,7 +2,7 @@ const ESPACIO_ESPECIAL_CONFIG = {
     question: '¿Quieres seguir compartiendo tu vida conmigo?',
     modalTitle: 'Sabía que dirías que sí',
     specialMessage:
-        'Gracias por elegirme cada día, mi amor. No hay nada en este mundo que me haga más feliz que caminar de tu mano, construir nuestro futuro y seguir compartiendo cada momento de mi vida contigo. Te amo hoy, mañana y siempre.',
+        'Gracias por elegirme cada día, mi amor. No hay nada en este mundo que me haga más feliz que caminar de tu mano, construir nuestro futuro y seguir compartiendo cada momento de mi vida contigo. Te quiero hoy, mañana y siempre.',
     noShrinkStep: 0.12,
     minNoScale: 0.44,
     yesGrowStep: 0.1,
